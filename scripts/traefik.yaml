@@ -1,0 +1,8 @@
+# traefik.yaml
+certificatesResolvers:
+  public:
+    acme:
+      email: pki@northmill.example
+      storage: /data/acme.json
+      httpChallenge:
+        entryPoint: web

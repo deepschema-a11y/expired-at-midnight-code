@@ -1,0 +1,8 @@
+<!-- server-connector.xml : TLS connector using PEM files -->
+<Connector port="8443" protocol="org.apache.coyote.http11.Http11NioProtocol"
+           SSLEnabled="true">
+  <SSLHostConfig>
+    <Certificate certificateFile="conf/tls/fullchain.pem"
+                 certificateKeyFile="conf/tls/privkey.pem" />
+  </SSLHostConfig>
+</Connector>

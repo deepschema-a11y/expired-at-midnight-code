@@ -1,0 +1,18 @@
+# certificate.yaml
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: tracking
+  namespace: shop
+spec:
+  secretName: tracking-tls
+  issuerRef:
+    name: public-acme
+    kind: ClusterIssuer
+  dnsNames:
+    - track.northmill.example
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+    rotationPolicy: Always
+  renewBeforePercentage: 33

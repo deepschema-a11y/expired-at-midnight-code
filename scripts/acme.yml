@@ -1,0 +1,21 @@
+# acme.yml
+- name: Certificate automation for web hosts
+  hosts: web
+  become: true
+  tasks:
+    - name: Install certbot
+      ansible.builtin.package:
+        name: certbot
+        state: present
+
+    - name: Install the deploy hook
+      ansible.builtin.copy:
+        src: reload_nginx.sh
+        dest: /etc/letsencrypt/renewal-hooks/deploy/reload_nginx.sh
+        mode: "0750"
+
+    - name: Ensure the renewal timer runs
+      ansible.builtin.systemd_service:
+        name: certbot.timer
+        enabled: true
+        state: started
